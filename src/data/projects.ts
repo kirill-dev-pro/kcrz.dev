@@ -6,7 +6,8 @@ export type Project = {
     | 'iqdoc'
     | 'hrbreakers'
     | 'telegram-vpn'
-    | 'klaud';
+    | 'klaud'
+    | 'agentic-design';
   name: string;
   title: string;
   description: string;
@@ -91,5 +92,17 @@ export const projects: Project[] = [
     role: 'Infrastructure',
     status: 'Building',
     href: 'https://klaud.me',
+  },
+  {
+    id: 'agentic-design',
+    name: 'Agentic Design',
+    title: 'Agentic Design is a canvas your agent designs on.',
+    description:
+      'A free, open, native macOS editor for .pen files. Your agent reads the document, draws into it and checks the result over MCP, while you watch and edit the same canvas live.',
+    accent: '#e8876a',
+    role: 'Product',
+    status: 'Prototype',
+    href: 'https://agentic-design.kcrz.dev',
+    featured: true,
   },
 ];

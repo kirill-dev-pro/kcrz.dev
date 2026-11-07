@@ -87,6 +87,7 @@ const PROJECT_COLORS: Record<string, number> = {
 	hrbreakers: 0xd7ff43,
 	'telegram-vpn': 0x3f87ff,
 	klaud: 0xff7043,
+	'agentic-design': 0xe8876a,
 };
 
 const PAPER_COLOR = 0xf2f5f3;

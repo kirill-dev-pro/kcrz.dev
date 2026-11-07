@@ -468,6 +468,27 @@
   );
 }
 
+/* The closing wide tile: a bevel on the top right and the bottom left,
+   the reverse of the pair above it. */
+[data-project-id="agentic-design"] {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-xl)) 0,
+    100% var(--cut-xl),
+    100% 100%,
+    var(--cut-lg) 100%,
+    0 calc(100% - var(--cut-lg))
+  );
+}
+
+[data-project-id="agentic-design"] .project-territory__url {
+  right: calc(var(--tile-pad) + var(--cut-md));
+}
+
+[data-project-id="agentic-design"] .project-territory__media img {
+  background-color: #0e0f14;
+}
+
 .project-territory::after {
   right: -10%;
   bottom: -35%;
