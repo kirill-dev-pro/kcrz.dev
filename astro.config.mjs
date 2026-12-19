@@ -11,7 +11,8 @@ export default defineConfig({
 	integrations: [
 		mdx(),
 		sitemap({
-			filter: (page) => page !== 'https://kcrz.dev/about/',
+			// The 404 page is served for every missing URL; it has no address of its own to list.
+			filter: (page) => !page.endsWith('/404/'),
 			serialize: serializeSitemapItem,
 		}),
 		sitemapXmlIntegration(),
@@ -23,25 +24,6 @@ export default defineConfig({
 		},
 	},
 	fonts: [
-		{
-			// Accent only: project names and highlighted words.
-			provider: fontProviders.google(),
-			name: 'Tektur',
-			cssVariable: '--font-tektur',
-			weights: ['400 800'],
-			styles: ['normal'],
-			subsets: ['latin', 'latin-ext', 'cyrillic'],
-			fallbacks: ['Arial Narrow', 'Helvetica Neue', 'sans-serif'],
-		},
-		{
-			provider: fontProviders.google(),
-			name: 'Ubuntu Sans',
-			cssVariable: '--font-ubuntu-sans',
-			weights: ['400 800'],
-			styles: ['normal', 'italic'],
-			subsets: ['latin', 'latin-ext', 'cyrillic'],
-			fallbacks: ['system-ui', 'sans-serif'],
-		},
 		{
 			provider: fontProviders.google(),
 			name: 'Ubuntu Sans Mono',

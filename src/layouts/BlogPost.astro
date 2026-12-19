@@ -2,9 +2,11 @@
 import { Image } from 'astro:assets';
 import { type CollectionEntry, getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import SchemaOrg from '../components/seo/SchemaOrg.astro';
+import { SITE_TITLE } from '../consts';
 import { getHreflangAlternates, getLanguageLocale, parsePostSlug } from '../utils/seo';
 
 type Props = CollectionEntry<'blog'>['data'] & {
@@ -51,15 +53,18 @@ const blogPostingSchema = {
 		'@type': 'WebPage',
 		'@id': canonicalURL.href,
 	},
+	// The same Person the home page describes, joined by @id.
 	author: {
 		'@type': 'Person',
+		'@id': 'https://kcrz.dev/#person',
 		name: 'kcrz',
-		url: 'https://kcrz.dev',
+		url: 'https://kcrz.dev/',
 	},
 	publisher: {
 		'@type': 'Person',
+		'@id': 'https://kcrz.dev/#person',
 		name: 'kcrz',
-		url: 'https://kcrz.dev',
+		url: 'https://kcrz.dev/',
 	},
 	...(ogImageAbsolute ? { image: ogImageAbsolute } : {}),
 };
@@ -73,6 +78,10 @@ const backLabels: Record<string, string> = {
 	zh: '返回所有工程日志',
 };
 
+// Back to the list in the post's language. The language rides in the fragment, not the query:
+// search engines ignore a fragment, so the list stays one page, /blog/, instead of one per ?lang=.
+const blogHref = currentLang === 'en' ? '/blog/' : `/blog/#lang=${currentLang}`;
+
 const dateLocales: Record<string, string> = {
 	en: 'en-us',
 	ru: 'ru-ru',
@@ -82,21 +91,13 @@ const dateLocales: Record<string, string> = {
 	zh: 'zh-cn',
 };
 
-const articleBadges: Record<string, string> = {
-	en: 'Article',
-	ru: 'Статья',
-	es: 'Artículo',
-	de: 'Artikel',
-	fr: 'Article',
-	zh: '文章',
-};
 ---
 
 <!doctype html>
 <html lang={currentLang}>
 	<head>
 		<BaseHead
-			title={`${title} — Blog`}
+			title={`${title} — ${SITE_TITLE}`}
 			description={description}
 			image={ogImageUrl || heroImage}
 			article={{
@@ -112,37 +113,25 @@ const articleBadges: Record<string, string> = {
 	</head>
 
 	<body class="blog-post-page">
-		<div class="hex-field" aria-hidden="true"></div>
 		<Header />
 		<main class="blog-post-layout">
 			<nav class="blog-post__nav" aria-label="Breadcrumb">
-				<a class="blog-post__back-btn" href={`/blog?lang=${currentLang}`}>
-					<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path
-							d="M10.5 3.5L5.5 8L10.5 12.5"
-							stroke="currentColor"
-							stroke-width="1.5"
-							stroke-linecap="square"
-						/>
-					</svg>
+				<a class="btn small light blog-post__back-btn" href={blogHref}>
+					<span class="arrow" aria-hidden="true">←</span>
 					<span>{backLabels[currentLang] || 'All engineering logs'}</span>
 				</a>
 			</nav>
 
 			<article class="blog-post">
 				<header class="blog-post__header">
-					<div class="blog-post__meta">
-						<span class="blog-post__badge">{articleBadges[currentLang] || 'Article'}</span>
-						<span class="blog-post__date">
-							<FormattedDate
-								date={pubDate}
-								locale={dateLocales[currentLang] || 'en-us'}
-							/>
-						</span>
+					<h1 class="blog-post__title">{title}</h1>
+
+					<p class="blog-post__meta">
+						<FormattedDate date={pubDate} locale={dateLocales[currentLang] || 'en-us'} />
 						{
 							updatedDate && (
-								<span class="blog-post__updated">
-									Updated{' '}
+								<span>
+									{' · '}Updated{' '}
 									<FormattedDate
 										date={updatedDate}
 										locale={dateLocales[currentLang] || 'en-us'}
@@ -150,9 +139,7 @@ const articleBadges: Record<string, string> = {
 								</span>
 							)
 						}
-					</div>
-
-					<h1 class="blog-post__title">{title}</h1>
+					</p>
 
 					{
 						heroImage && (
@@ -174,31 +161,18 @@ const articleBadges: Record<string, string> = {
 				</div>
 
 				<footer class="blog-post__footer">
-					<hr class="blog-post__footer-divider" />
-					<div class="blog-post__footer-actions">
-						<a class="blog-post__back-btn" href={`/blog?lang=${currentLang}`}>
-							<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-								<path
-									d="M10.5 3.5L5.5 8L10.5 12.5"
-									stroke="currentColor"
-									stroke-width="1.5"
-									stroke-linecap="square"
-								/>
-							</svg>
-							<span>{backLabels[currentLang] || 'Back to all engineering logs'}</span>
-						</a>
-					</div>
+					<a class="btn small light blog-post__back-btn" href={blogHref}>
+						<span class="arrow" aria-hidden="true">←</span>
+						<span>{backLabels[currentLang] || 'Back to all engineering logs'}</span>
+					</a>
 				</footer>
 			</article>
 		</main>
+		<Footer />
 
 		<script>
 			import mediumZoom from 'medium-zoom';
-			import { initHexParallax } from '../scripts/hex-parallax';
 			import { initVSCodeCodeBlocks } from '../scripts/vscode-code-blocks';
-
-			const hexField = document.querySelector<HTMLElement>('.hex-field');
-			if (hexField) initHexParallax(hexField);
 
 			// Transform markdown code blocks into VS Code-style editor windows with line numbers & copy buttons
 			initVSCodeCodeBlocks();
@@ -213,7 +187,7 @@ const articleBadges: Record<string, string> = {
 			if (zoomableImages.length > 0) {
 				mediumZoom(zoomableImages, {
 					margin: 32,
-					background: 'rgba(7, 8, 11, 0.94)',
+					background: 'rgba(246, 240, 226, 0.96)',
 					scrollOffset: 40,
 				});
 			}
@@ -228,159 +202,55 @@ const articleBadges: Record<string, string> = {
 			:global(.medium-zoom-image--opened) {
 				z-index: 101 !important;
 				border-radius: 8px !important;
-				box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+				box-shadow: 0 20px 50px rgba(34, 48, 58, 0.3) !important;
 			}
 
 			.prose :global(img:not(.article-link-card__icon):not(.tg-avatar)) {
 				cursor: zoom-in;
 			}
-			.blog-post-page {
-				position: relative;
-				overflow-x: clip;
-				background:
-					radial-gradient(
-						circle at 78% 8%,
-						rgba(155, 123, 255, 0.08),
-						transparent 25rem
-					),
-					var(--void);
-			}
-
 			.blog-post-layout {
-				position: relative;
-				z-index: 1;
-				width: min(100% - 2 * var(--page-gutter), 48rem) !important;
+				width: min(100% - 2 * var(--page-gutter), 46rem);
 				margin: 0 auto;
-				padding: 8rem 0 8rem !important;
+				padding: 8rem 0 4rem;
 			}
 
 			.blog-post__nav {
-				display: flex;
-				align-items: center;
-				justify-content: flex-start;
 				margin-bottom: 2.5rem;
 			}
 
 			.blog-post__back-btn {
-				position: relative;
-				display: inline-flex;
-				align-items: center;
-				gap: 0.65rem;
-				min-height: 2.75rem;
-				padding: 0 1.25rem;
-				background-color: rgba(242, 245, 243, 0.22);
-				color: var(--paper);
-				text-decoration: none;
-				font-family: var(--font-accent);
-				font-size: 0.68rem;
-				letter-spacing: 0.12em;
-				text-transform: uppercase;
-				isolation: isolate;
-				clip-path: polygon(
-					0.65rem 0,
-					100% 0,
-					100% calc(100% - 0.65rem),
-					calc(100% - 0.65rem) 100%,
-					0 100%,
-					0 0.65rem
-				);
-				transition:
-					background-color 180ms ease,
-					color 180ms ease;
+				gap: 8px;
 			}
 
-			.blog-post__back-btn::before {
-				position: absolute;
-				inset: 1px;
-				z-index: -1;
-				background-color: var(--carbon);
-				clip-path: inherit;
-				content: '';
-				transition: background-color 180ms ease;
-			}
-
-			.blog-post__back-btn svg {
-				width: 0.85rem;
-				height: 0.85rem;
-				transition: transform 180ms ease;
-			}
-
-			.blog-post__back-btn:hover,
-			.blog-post__back-btn:focus-visible {
-				background-color: var(--bunderstack-violet);
-				color: #ffffff;
-			}
-
-			.blog-post__back-btn:hover::before,
-			.blog-post__back-btn:focus-visible::before {
-				background-color: color-mix(in srgb, var(--carbon) 90%, var(--bunderstack-violet));
-			}
-
-			.blog-post__back-btn:hover svg,
-			.blog-post__back-btn:focus-visible svg {
-				transform: translateX(-0.25rem);
+			.blog-post__back-btn:hover .arrow {
+				transform: translateX(-4px);
 			}
 
 			.blog-post__header {
-				margin-bottom: 3.5rem;
-			}
-
-			.blog-post__meta {
-				display: flex;
-				flex-wrap: wrap;
-				align-items: center;
-				gap: 0.65rem;
-				margin-bottom: 1.5rem;
-				font-family: var(--font-utility);
-				font-size: 0.68rem;
-				letter-spacing: 0.12em;
-				text-transform: uppercase;
-				color: var(--muted);
-			}
-
-			.blog-post__meta span {
-				display: inline-flex;
-				align-items: center;
-				padding: 0.35rem 0.85rem;
-				background-color: rgba(242, 245, 243, 0.08);
-				clip-path: polygon(
-					0.45rem 0,
-					calc(100% - 0.45rem) 0,
-					100% 50%,
-					calc(100% - 0.45rem) 100%,
-					0.45rem 100%,
-					0 50%
-				);
-			}
-
-			.blog-post__badge {
-				color: #ffffff;
-				background-color: rgba(155, 123, 255, 0.28) !important;
-				border: 1px solid rgba(155, 123, 255, 0.38);
+				margin-bottom: 3rem;
 			}
 
 			.blog-post__title {
-				margin: 0 0 1.25rem;
-				font-size: clamp(2.4rem, 5.2vw, 4.2rem);
-				font-weight: 800;
-				letter-spacing: -0.038em;
-				line-height: 1.04;
-				color: var(--paper);
+				margin: 0;
+				font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+				letter-spacing: -0.045em;
+				line-height: 1;
+			}
+
+			.blog-post__meta {
+				margin: 1.1rem 0 0;
+				color: var(--mute);
+				font-size: 15px;
 			}
 
 			.blog-post__hero-media {
-				position: relative;
-				margin-top: 2rem;
-				padding: 1px;
-				background-color: rgba(242, 245, 243, 0.22);
-				clip-path: polygon(
-					1.5rem 0,
-					100% 0,
-					100% calc(100% - 1.5rem),
-					calc(100% - 1.5rem) 100%,
-					0 100%,
-					0 1.5rem
-				);
+				margin-top: 2.25rem;
+				overflow: hidden;
+				border-radius: 20px;
+				background: var(--sheet);
+				box-shadow:
+					0 1px 2px rgb(34 48 58 / 0.08),
+					0 22px 50px -26px rgb(34 48 58 / 0.35);
 			}
 
 			.blog-post__hero-media img {
@@ -388,60 +258,54 @@ const articleBadges: Record<string, string> = {
 				width: 100%;
 				max-height: 440px;
 				object-fit: contain;
-				padding: clamp(1.5rem, 3vw, 2.5rem);
-				background: radial-gradient(circle at center, rgba(155, 123, 255, 0.12), #07080b);
-				clip-path: inherit;
+				padding: clamp(1.25rem, 3vw, 2.25rem);
 			}
 
 			/* Prose article typography */
 			.prose {
-				color: var(--paper);
+				color: var(--ink);
 				font-size: clamp(1.05rem, 1.4vw, 1.15rem);
-				line-height: 1.75;
+				line-height: 1.72;
 			}
 
 			.prose :global(p) {
-				margin: 1.5rem 0;
-				color: rgba(242, 245, 243, 0.88);
+				margin: 1.4rem 0;
+				color: var(--ink-soft);
 			}
 
 			.prose :global(h2) {
-				margin: 3.5rem 0 1.25rem;
+				margin: 3.25rem 0 1.1rem;
 				font-size: clamp(1.75rem, 2.8vw, 2.35rem);
-				font-weight: 800;
-				letter-spacing: -0.03em;
-				line-height: 1.15;
-				color: var(--paper);
+				letter-spacing: -0.035em;
+				line-height: 1.12;
 			}
 
 			.prose :global(h3) {
-				margin: 2.5rem 0 1rem;
+				margin: 2.4rem 0 0.9rem;
 				font-size: clamp(1.35rem, 2vw, 1.65rem);
-				font-weight: 800;
 				letter-spacing: -0.025em;
 				line-height: 1.2;
-				color: var(--paper);
 			}
 
 			.prose :global(ul),
 			.prose :global(ol) {
-				margin: 1.5rem 0;
+				margin: 1.4rem 0;
 				padding-left: 1.5rem;
-				color: rgba(242, 245, 243, 0.84);
+				color: var(--ink-soft);
 			}
 
 			.prose :global(li) {
-				margin: 0.6rem 0;
+				margin: 0.55rem 0;
 				line-height: 1.65;
 			}
 
 			.prose :global(blockquote) {
 				margin: 2.2rem 0;
-				padding: 1rem 1.5rem;
-				background-color: rgba(155, 123, 255, 0.06);
-				border-left: 3px solid var(--bunderstack-violet);
-				color: var(--paper);
-				font-style: normal;
+				padding: 1rem 1.4rem;
+				border-left: 3px solid var(--green);
+				border-radius: 0 14px 14px 0;
+				background-color: rgb(255 255 255 / 0.45);
+				color: var(--ink);
 			}
 
 			.prose :global(blockquote p) {
@@ -451,11 +315,14 @@ const articleBadges: Record<string, string> = {
 			.prose :global(code:not(pre code)) {
 				font-family: var(--font-mono);
 				font-size: 0.88em;
-				padding: 0.2em 0.45em;
-				background-color: rgba(242, 245, 243, 0.08);
-				border: 1px solid rgba(242, 245, 243, 0.12);
-				border-radius: 4px;
-				color: var(--bunderstack-violet);
+				padding: 0.15em 0.42em;
+				border-radius: 6px;
+				background-color: var(--wash);
+				color: var(--ink);
+			}
+
+			.prose :global(img:not(.article-link-card__icon):not(.tg-avatar)) {
+				border-radius: 14px;
 			}
 
 			/* VS Code Window Container */
@@ -529,7 +396,7 @@ const articleBadges: Record<string, string> = {
 			:global(.vscode-tab.is-active) {
 				color: #ffffff;
 				background-color: #1e1e1e;
-				border-top: 2px solid var(--bunderstack-violet);
+				border-top: 2px solid #6fbf5f;
 			}
 
 			:global(.vscode-tab__icon) {
@@ -624,14 +491,15 @@ const articleBadges: Record<string, string> = {
 			}
 
 			.prose :global(a) {
-				color: var(--bunderstack-violet);
+				color: var(--green-deep);
 				text-decoration: underline;
+				text-decoration-thickness: 1.5px;
 				text-underline-offset: 3px;
 				transition: color 180ms ease;
 			}
 
 			.prose :global(a:hover) {
-				color: #ffffff;
+				color: var(--ink);
 			}
 
 			.prose :global(table) {
@@ -643,42 +511,27 @@ const articleBadges: Record<string, string> = {
 
 			.prose :global(th),
 			.prose :global(td) {
-				padding: 0.75rem 1rem;
-				border: 1px solid rgba(242, 245, 243, 0.12);
+				padding: 0.7rem 1rem;
+				border-bottom: 1px solid var(--line);
 				text-align: left;
 			}
 
 			.prose :global(th) {
-				background-color: rgba(242, 245, 243, 0.06);
-				font-family: var(--font-accent);
-				text-transform: uppercase;
-				letter-spacing: 0.08em;
-				font-size: 0.72rem;
-				color: var(--muted);
+				color: var(--ink);
+				font-weight: 700;
 			}
 
 			.blog-post__footer {
 				margin-top: 4rem;
 			}
 
-			.blog-post__footer-divider {
-				border: 0;
-				border-top: 1px solid rgba(242, 245, 243, 0.14);
-				margin-bottom: 2.5rem;
-			}
-
-			.blog-post__footer-actions {
-				display: flex;
-				justify-content: flex-start;
-			}
-
 			@media (max-width: 720px) {
 				.blog-post-layout {
-					padding-top: 6.5rem !important;
+					padding-top: 6.5rem;
 				}
 
 				.blog-post__header {
-					margin-bottom: 2.5rem;
+					margin-bottom: 2.25rem;
 				}
 			}
 		</style>

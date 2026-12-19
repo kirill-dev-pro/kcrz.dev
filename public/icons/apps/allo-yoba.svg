@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<!-- On the macOS template (an 824 body in 1024): one colour and one sign, as the other apps' icons.
+     The sign is Lucide's phone-call (ISC licence), a handset with the sound coming out of it. -->
+<defs>
+  <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cc1b0"/><stop offset="1" stop-color="#14857a"/></linearGradient>
+  <filter id="shade" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.22"/></filter>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#fill)" filter="url(#shade)"/>
+<g transform="translate(272 272) scale(20)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 2a9 9 0 0 1 9 9"/>
+  <path d="M13 6a5 5 0 0 1 5 5"/>
+  <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>
+</g>
+</svg>

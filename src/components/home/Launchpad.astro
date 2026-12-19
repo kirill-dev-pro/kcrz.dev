@@ -1,0 +1,289 @@
+---
+// The Mac apps, as Launchpad shows them on a MacBook: the blurred wallpaper, the search field,
+// the icons with their names, and the page dots. Pointing at an icon shows a help tag with
+// what the app does.
+import { apps } from '../../data/projects';
+---
+
+<section class="apps" id="apps" aria-labelledby="apps-title">
+	<div class="wrap">
+		<h2 id="apps-title">Apps for the Mac</h2>
+
+		<div class="macbook">
+			<div class="lid">
+				<div class="screen">
+					<span class="wall" aria-hidden="true"></span>
+					<span class="notch" aria-hidden="true"></span>
+					<div class="search" aria-hidden="true">
+						<svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"></circle><path d="M10.4 10.4 14 14"></path></svg>
+						Search
+					</div>
+					<ul class="grid">
+						{
+							apps.map((app) => {
+								// An app with nowhere public to go is an icon you can point at, not a link.
+								const Item = app.href ? 'a' : 'span';
+								return (
+									<li>
+										<Item
+											class="app"
+											href={app.href}
+											tabindex={app.href ? undefined : 0}
+											aria-describedby={`app-${app.id}`}
+										>
+											<img class="icon" src={app.icon} alt="" width="128" height="128" loading="lazy" />
+											<span class="name">{app.name}</span>
+											<span class="tip" id={`app-${app.id}`} role="tooltip">{app.summary}</span>
+										</Item>
+									</li>
+								);
+							})
+						}
+					</ul>
+					<div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
+				</div>
+			</div>
+			<div class="base" aria-hidden="true"><span></span></div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.apps {
+		padding-block: clamp(48px, 7vw, 96px) clamp(40px, 6vw, 80px);
+	}
+	h2 {
+		width: min(100%, 1040px);
+		margin: 0 auto clamp(24px, 3.4vw, 48px);
+	}
+
+	/* ---------- the MacBook: a black bezel with the notch, and the aluminium base ---------- */
+	.macbook {
+		width: min(100%, 1040px);
+		margin-inline: auto;
+	}
+	.lid {
+		padding: clamp(6px, 1.1vw, 14px);
+		border-radius: clamp(14px, 2.2vw, 28px) clamp(14px, 2.2vw, 28px) 6px 6px;
+		background: #0d0f12;
+		box-shadow:
+			inset 0 0 0 1.5px #3a3f46,
+			0 30px 60px -30px rgb(34 48 58 / 0.45);
+	}
+	.screen {
+		position: relative;
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		border-radius: clamp(8px, 1.3vw, 16px) clamp(8px, 1.3vw, 16px) 2px 2px;
+		background: #6f9459;
+		container-type: inline-size;
+	}
+	/* the wallpaper, a lake among green hills, a little blurred and dimmed, as Launchpad shows it */
+	.wall {
+		position: absolute;
+		inset: -8px;
+		background:
+			linear-gradient(rgb(20 30 36 / 0.18), rgb(20 30 36 / 0.18)),
+			url('/img/lake.webp') 50% 60% / cover;
+		filter: blur(1.5px) saturate(1.05);
+	}
+	.notch {
+		position: absolute;
+		z-index: 2;
+		top: 0;
+		left: 50%;
+		width: 13%;
+		height: 3.6%;
+		border-radius: 0 0 1.2cqw 1.2cqw;
+		background: #0d0f12;
+		transform: translateX(-50%);
+	}
+	.base {
+		position: relative;
+		height: clamp(10px, 1.6vw, 18px);
+		margin-inline: -5.5%;
+		border-radius: 2px 2px 50% 50% / 2px 2px 100% 100%;
+		background: linear-gradient(180deg, #e9ebee 0%, #c9cdd2 45%, #a5aab1 100%);
+		box-shadow: 0 18px 30px -16px rgb(34 48 58 / 0.5);
+	}
+	/* the cut you open the lid with */
+	.base span {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		width: 15%;
+		height: 42%;
+		border-radius: 0 0 10px 10px;
+		background: linear-gradient(180deg, #b9bdc3, #d3d6da);
+		transform: translateX(-50%);
+	}
+
+	/* ---------- Launchpad ---------- */
+	.search {
+		position: relative;
+		justify-self: center;
+		display: flex;
+		align-items: center;
+		gap: 0.6cqw;
+		margin-top: 6.5cqw;
+		padding: 0.55cqw 1.6cqw 0.55cqw 1cqw;
+		min-width: 22cqw;
+		border-radius: 0.9cqw;
+		background: rgb(255 255 255 / 0.22);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+		color: rgb(255 255 255 / 0.85);
+		font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+		font-variation-settings: normal;
+		font-size: max(10px, 1.35cqw);
+	}
+	.search svg {
+		width: max(9px, 1.25cqw);
+		height: max(9px, 1.25cqw);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+	}
+	.grid {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(4, 15cqw);
+		justify-content: center;
+		align-content: center;
+		gap: 3cqw 4cqw;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.app {
+		position: relative;
+		display: grid;
+		justify-items: center;
+		gap: 0.9cqw;
+		color: #fff;
+		text-decoration: none;
+		outline: none;
+	}
+	.icon {
+		width: 10.5cqw;
+		height: 10.5cqw;
+		filter: drop-shadow(0 0.5cqw 0.8cqw rgb(0 0 0 / 0.22));
+		transition: transform 0.5s var(--ease);
+	}
+	.app:hover .icon,
+	.app:focus-visible .icon {
+		transform: scale(1.06);
+	}
+	a.app:active .icon {
+		filter: drop-shadow(0 0.5cqw 0.8cqw rgb(0 0 0 / 0.22)) brightness(0.8);
+	}
+	.app:focus-visible .icon {
+		border-radius: 22%;
+		outline: 2px solid #fff;
+		outline-offset: 0.4cqw;
+	}
+	.name {
+		max-width: 100%;
+		font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+		font-variation-settings: normal;
+		font-size: max(10px, 1.3cqw);
+		font-weight: 500;
+		text-align: center;
+		text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+		white-space: nowrap;
+	}
+	/* a macOS help tag: it shows a moment after the pointer stops on the icon */
+	.tip {
+		position: absolute;
+		z-index: 3;
+		top: calc(100% + 0.8cqw);
+		left: 50%;
+		width: max-content;
+		max-width: min(260px, 30cqw);
+		padding: 5px 9px;
+		border-radius: 6px;
+		background: rgb(250 250 250 / 0.97);
+		box-shadow:
+			0 0 0 0.5px rgb(0 0 0 / 0.2),
+			0 6px 18px rgb(0 0 0 / 0.18);
+		color: #1d1d1f;
+		font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+		font-variation-settings: normal;
+		font-size: 12.5px;
+		line-height: 1.35;
+		text-align: left;
+		text-shadow: none;
+		white-space: normal;
+		opacity: 0;
+		transform: translate(-50%, -4px);
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease;
+		pointer-events: none;
+	}
+	.app:hover .tip,
+	.app:focus-visible .tip {
+		opacity: 1;
+		transform: translate(-50%, 0);
+		transition-delay: 0.35s;
+	}
+	.dots {
+		position: relative;
+		justify-self: center;
+		display: flex;
+		gap: 0.9cqw;
+		margin-bottom: 3.2cqw;
+	}
+	.dots i {
+		width: max(5px, 0.7cqw);
+		height: max(5px, 0.7cqw);
+		border-radius: 50%;
+		background: rgb(255 255 255 / 0.4);
+	}
+	.dots i.on {
+		background: rgb(255 255 255 / 0.95);
+	}
+
+	@media (hover: none), (max-width: 640px) {
+		.tip {
+			display: none;
+		}
+	}
+	@media (max-width: 640px) {
+		.base {
+			margin-inline: -3.5%;
+		}
+		.screen {
+			aspect-ratio: 1 / 1.06;
+		}
+		.grid {
+			grid-template-columns: repeat(3, 28cqw);
+			gap: 5cqw 2cqw;
+		}
+		.icon {
+			width: 17cqw;
+			height: 17cqw;
+		}
+		.name {
+			font-size: 11px;
+		}
+		.search {
+			margin-top: 9cqw;
+			min-width: 40cqw;
+			padding: 1.2cqw 3cqw 1.2cqw 2cqw;
+			border-radius: 2cqw;
+			gap: 1.4cqw;
+			font-size: 12px;
+		}
+		.notch {
+			height: 5.5%;
+			width: 20%;
+		}
+		.dots {
+			gap: 2cqw;
+			margin-bottom: 5cqw;
+		}
+	}
+</style>

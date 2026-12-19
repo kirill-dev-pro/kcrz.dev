@@ -1,0 +1,472 @@
+---
+// The sites, as Safari's start page shows its favourites: a tile with the site's own icon and its
+// name. Pointing at one shows what it is, and Safari's status bar shows where it goes. Below them,
+// as on the same page, the Reading List: the latest posts from the blog, in English.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { hostOf, sites } from '../../data/projects';
+import { parsePostSlug } from '../../utils/seo';
+
+const reading = (await getCollection('blog'))
+	.filter((post) => parsePostSlug(post.id).lang === 'en')
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+---
+
+<section class="sites" id="sites" aria-labelledby="sites-title">
+	<div class="wrap">
+		<div class="stage">
+		<h2 id="sites-title">Sites and services</h2>
+
+		<figure class="pin">
+			<img
+				src="/img/welcome-to-the-internet.webp"
+				alt="“Welcome to the internet. Please follow me”: a grandmother with a cane rides a pink surfboard through space."
+				width="500"
+				height="471"
+				loading="lazy"
+			/>
+		</figure>
+
+		<div class="safari">
+			<div class="bar" aria-hidden="true">
+				<span class="lights"><i></i><i></i><i></i></span>
+				<svg class="tool" viewBox="0 0 20 16"><rect x="1.5" y="1.5" width="17" height="13" rx="3"></rect><path d="M7.5 1.5v13"></path></svg>
+				<svg class="tool nav" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"></path></svg>
+				<svg class="tool nav off" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"></path></svg>
+				<span class="address">
+					<svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"></circle><path d="M10.4 10.4 14 14"></path></svg>
+					Search or enter website name
+				</span>
+				<svg class="tool" viewBox="0 0 16 16"><path d="M8 1.8v8.4M5 4.6l3-2.8 3 2.8M4.6 7H3.4v7h9.2V7h-1.2"></path></svg>
+				<svg class="tool" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>
+				<svg class="tool" viewBox="0 0 16 16"><rect x="2" y="4.2" width="9.6" height="9.6" rx="2"></rect><path d="M4.6 2.2h7.2a2 2 0 0 1 2 2v7.2"></path></svg>
+			</div>
+
+			<div class="page">
+				<h3>Favourites</h3>
+				<ul class="favs">
+					{
+						sites.map((site) => (
+							<li>
+								<a href={site.href} aria-describedby={`site-${site.id}`}>
+									<span class:list={['tile', { inset: site.inset }]}>
+										<img src={site.icon} alt="" width="90" height="90" loading="lazy" />
+										<span class="tip" id={`site-${site.id}`} role="tooltip">{site.summary}</span>
+									</span>
+									<span class="name">{site.name}</span>
+									<span class="status" aria-hidden="true">{hostOf(site.href)}</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+
+				<div class="list-head">
+					<h3>Reading List</h3>
+					<a class="more" href="/blog/">All posts</a>
+				</div>
+				<ul class="reads">
+					{
+						reading.map((post) => (
+							<li>
+								<a href={`/blog/${post.id}/`}>
+									{post.data.heroImage && (
+										<Image
+											class="thumb"
+											src={post.data.heroImage}
+											alt=""
+											width={160}
+											loading="lazy"
+											decoding="async"
+										/>
+									)}
+									<span class="read-text">
+										<span class="read-title">{post.data.title}</span>
+										<span class="read-desc">{post.data.description}</span>
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.sites {
+		padding-block: clamp(40px, 6vw, 80px) clamp(64px, 9vw, 120px);
+	}
+	.stage {
+		position: relative;
+		width: min(100%, 1040px);
+		margin-inline: auto;
+	}
+	h2 {
+		margin: 0 0 clamp(24px, 3.4vw, 48px);
+	}
+
+	/* a printout taped over the window's corner, as on a board */
+	.pin {
+		position: absolute;
+		z-index: 4;
+		top: -28px;
+		right: clamp(-48px, -3vw, -12px);
+		width: clamp(190px, 21vw, 270px);
+		margin: 0;
+		padding: 9px 9px 11px;
+		border-radius: 4px;
+		background: var(--sheet);
+		box-shadow:
+			0 1px 2px rgb(34 48 58 / 0.1),
+			0 22px 40px -22px rgb(34 48 58 / 0.45);
+		transform: rotate(3.2deg);
+	}
+	.pin::before {
+		content: '';
+		position: absolute;
+		top: -13px;
+		left: 50%;
+		width: 92px;
+		height: 26px;
+		background: rgb(233 222 196 / 0.82);
+		box-shadow: 0 1px 2px rgb(34 48 58 / 0.08);
+		transform: translateX(-50%) rotate(-4deg);
+		clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%);
+	}
+	.pin img {
+		width: 100%;
+		border-radius: 2px;
+	}
+
+	/* ---------- the window ---------- */
+	.safari {
+		position: relative;
+		border-radius: 14px;
+		background: #fbfbfa;
+		box-shadow:
+			0 0 0 0.5px rgb(0 0 0 / 0.22),
+			0 2px 6px rgb(34 48 58 / 0.06),
+			0 34px 70px -30px rgb(34 48 58 / 0.4);
+		font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+		font-variation-settings: normal;
+		color: #1d1d1f;
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		height: 52px;
+		padding-inline: 16px;
+		border-radius: 14px 14px 0 0;
+		background: linear-gradient(#f3f2f0, #ecebe8);
+		box-shadow: inset 0 -0.5px 0 rgb(0 0 0 / 0.16);
+	}
+	.lights {
+		display: flex;
+		gap: 8px;
+		margin-right: 8px;
+	}
+	.lights i {
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: #ff5f57;
+		box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.14);
+	}
+	.lights i:nth-child(2) { background: #febc2e; }
+	.lights i:nth-child(3) { background: #28c840; }
+	.tool {
+		flex: none;
+		width: 17px;
+		height: 17px;
+		fill: none;
+		stroke: #6e6e73;
+		stroke-width: 1.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.tool.nav { width: 15px; }
+	.tool.off { stroke: #c0c0c4; }
+	.address {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		max-width: 520px;
+		height: 32px;
+		margin-inline: auto;
+		border-radius: 9px;
+		background: rgb(0 0 0 / 0.055);
+		color: #8a8a8e;
+		font-size: 13px;
+		white-space: nowrap;
+		overflow: hidden;
+	}
+	.address svg {
+		flex: none;
+		width: 12px;
+		height: 12px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+	}
+
+	/* ---------- the start page ---------- */
+	.page {
+		padding: clamp(28px, 4vw, 52px) clamp(20px, 5vw, 64px) clamp(44px, 6vw, 76px);
+	}
+	h3 {
+		margin: 0 0 22px;
+		color: #1d1d1f;
+		font-family: inherit;
+		font-variation-settings: normal;
+		font-size: 19px;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+	.favs {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+		gap: 22px 14px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.favs a {
+		display: grid;
+		justify-items: center;
+		gap: 8px;
+		color: inherit;
+		text-decoration: none;
+		outline: none;
+	}
+	.tile {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 66px;
+		height: 66px;
+		border-radius: 15px;
+		background: #fff;
+		box-shadow:
+			0 0 0 0.5px rgb(0 0 0 / 0.1),
+			0 1px 3px rgb(0 0 0 / 0.1);
+		transition:
+			transform 0.4s var(--ease),
+			box-shadow 0.4s var(--ease);
+	}
+	.tile img {
+		width: 100%;
+		height: 100%;
+		border-radius: inherit;
+		object-fit: cover;
+	}
+	.tile.inset img {
+		width: 74%;
+		height: 74%;
+		border-radius: 0;
+		object-fit: contain;
+	}
+	.favs a:hover .tile {
+		transform: translateY(-2px);
+		box-shadow:
+			0 0 0 0.5px rgb(0 0 0 / 0.1),
+			0 8px 18px -6px rgb(0 0 0 / 0.25);
+	}
+	.favs a:focus-visible .tile {
+		outline: 3px solid rgb(0 122 255 / 0.55);
+		outline-offset: 2px;
+	}
+	.name {
+		max-width: 100%;
+		font-size: 12px;
+		line-height: 1.25;
+		text-align: center;
+		color: #3a3a3c;
+	}
+	/* the help tag, as in Launchpad */
+	.tip {
+		position: absolute;
+		z-index: 3;
+		top: calc(100% + 30px);
+		left: 50%;
+		width: max-content;
+		max-width: 250px;
+		padding: 5px 9px;
+		border-radius: 6px;
+		background: rgb(250 250 250 / 0.98);
+		box-shadow:
+			0 0 0 0.5px rgb(0 0 0 / 0.2),
+			0 6px 18px rgb(0 0 0 / 0.16);
+		color: #1d1d1f;
+		font-size: 12.5px;
+		line-height: 1.35;
+		text-align: left;
+		opacity: 0;
+		transform: translate(-50%, -4px);
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease;
+		pointer-events: none;
+	}
+	.favs a:hover .tip,
+	.favs a:focus-visible .tip {
+		opacity: 1;
+		transform: translate(-50%, 0);
+		transition-delay: 0.35s;
+	}
+	/* Safari's status bar, bottom left: where the link goes */
+	.status {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		padding: 3px 10px 4px;
+		border-radius: 0 7px 0 14px;
+		background: rgb(246 246 246 / 0.97);
+		box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.18);
+		color: #3a3a3c;
+		font-size: 11.5px;
+		opacity: 0;
+		transition: opacity 0.15s ease;
+		pointer-events: none;
+	}
+	.favs a:hover .status,
+	.favs a:focus-visible .status {
+		opacity: 1;
+	}
+
+	/* ---------- the reading list ---------- */
+	.list-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 16px;
+		margin-top: clamp(36px, 4.4vw, 52px);
+	}
+	.list-head h3 {
+		margin-bottom: 16px;
+	}
+	.more {
+		color: #6e6e73;
+		font-size: 13px;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.more:hover {
+		color: #1d1d1f;
+	}
+	.reads {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 12px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.reads a {
+		display: flex;
+		gap: 12px;
+		height: 100%;
+		padding: 10px;
+		border-radius: 12px;
+		background: rgb(0 0 0 / 0.035);
+		color: inherit;
+		text-decoration: none;
+		transition: background 0.2s ease;
+	}
+	.reads a:hover {
+		background: rgb(0 0 0 / 0.065);
+	}
+	.reads a:focus-visible {
+		outline: 3px solid rgb(0 122 255 / 0.55);
+		outline-offset: 2px;
+	}
+	.thumb {
+		flex: none;
+		width: 64px;
+		height: 64px;
+		border-radius: 9px;
+		object-fit: cover;
+		box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1);
+	}
+	.read-text {
+		display: grid;
+		align-content: start;
+		gap: 3px;
+		min-width: 0;
+	}
+	.read-title,
+	.read-desc {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+	}
+	.read-title {
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+	.read-desc {
+		color: #6e6e73;
+		font-size: 12px;
+		line-height: 1.35;
+	}
+
+	@media (hover: none), (max-width: 640px) {
+		.tip,
+		.status {
+			display: none;
+		}
+	}
+	@media (max-width: 860px) {
+		.pin {
+			position: relative;
+			top: auto;
+			right: auto;
+			width: min(62%, 240px);
+			margin: -4px 4px 28px auto;
+			transform: rotate(2.4deg);
+		}
+	}
+	@media (max-width: 640px) {
+		.bar {
+			gap: 10px;
+			height: 44px;
+			padding-inline: 12px;
+		}
+		.lights {
+			margin-right: 2px;
+		}
+		.lights i {
+			width: 10px;
+			height: 10px;
+		}
+		.tool:not(.nav),
+		.tool.off {
+			display: none;
+		}
+		.address {
+			height: 28px;
+			font-size: 12px;
+		}
+		.favs {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 18px 8px;
+		}
+		.tile {
+			width: 58px;
+			height: 58px;
+			border-radius: 13px;
+		}
+		.name {
+			font-size: 11px;
+		}
+	}
+</style>

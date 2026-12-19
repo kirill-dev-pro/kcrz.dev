@@ -1,124 +1,148 @@
 ---
-import { SITE_TITLE } from "../consts";
-
+// The same header as the apps' own pages (Agentic Context, Agentic Decisions): there the mark is
+// "kcrz / App" and kcrz links here; here kcrz is the whole mark.
 const pathname = Astro.url.pathname;
-const isBlogActive = pathname === '/blog' || pathname.startsWith('/blog/');
+const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 ---
 
-<header class="site-header">
-  <nav aria-label="Primary navigation">
-    <a class="site-header__brand" href="/">{SITE_TITLE}</a>
-    <div class="site-header__links">
-      <a href="/#about">About</a>
-      <a href="/#work">Work</a>
-      <a href="/blog" class:list={[{ 'is-active': isBlogActive }]}>Blog</a>
-      <a
-        class="site-header__x"
-        href="https://x.com/kcrz_dev"
-        target="_blank"
-        rel="me noopener noreferrer"
-        aria-label="Kcrz on X"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M18.9 2.6h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.6 2.6h7l4.8 6.4 5.5-6.4Zm-1.2 18h1.9L7.4 4.5H5.4l12.3 16.1Z"
-          ></path>
-        </svg>
-      </a>
-    </div>
-  </nav>
+<header class="top" data-top>
+	<div class="wrap">
+		<a class="mark" href="/" aria-label="kcrz, home">
+			<img src="/img/kcrz.webp" alt="" width="22" height="22" />kcrz
+		</a>
+		<nav class="nav" aria-label="Primary navigation">
+			<a href="/#apps">Apps</a>
+			<a href="/#sites">Sites</a>
+			<a href="/blog/" aria-current={onBlog ? 'page' : undefined}>Blog</a>
+		</nav>
+		<div class="right">
+			<a class="btn small light" href="https://github.com/kirill-dev-pro" rel="me noopener noreferrer">
+				<svg viewBox="0 0 24 24" aria-hidden="true"
+					><path
+						d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.3-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1a9.6 9.6 0 0 1 5.1 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8Z"
+					></path></svg
+				><span class="label">GitHub</span>
+			</a>
+			<a
+				class="btn small light icon"
+				href="https://x.com/kcrz_dev"
+				rel="me noopener noreferrer"
+				aria-label="kcrz on X"
+			>
+				<svg viewBox="0 0 24 24" aria-hidden="true"
+					><path
+						d="M18.9 2.6h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.6 2.6h7l4.8 6.4 5.5-6.4Zm-1.2 18h1.9L7.4 4.5H5.4l12.3 16.1Z"
+					></path></svg
+				>
+			</a>
+		</div>
+	</div>
 </header>
 
+<script>
+	const header = document.querySelector<HTMLElement>('[data-top]');
+	if (header) {
+		const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+	}
+</script>
+
 <style>
-  .site-header {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 20;
-    padding: 0 var(--page-gutter);
-    background: color-mix(in srgb, var(--carbon) 65%, transparent);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(242, 245, 243, 0.12);
-    pointer-events: none;
-  }
+	.top {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 20;
+		transition: background 0.4s var(--ease);
+	}
+	.top[data-scrolled] {
+		background: rgb(246 240 226 / 0.78);
+		backdrop-filter: blur(16px) saturate(1.3);
+		-webkit-backdrop-filter: blur(16px) saturate(1.3);
+	}
+	.wrap {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: 12px;
+		height: 72px;
+	}
+	.mark {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		justify-self: start;
+		font-weight: 700;
+		font-variation-settings: 'ROND' 100;
+		letter-spacing: -0.01em;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.mark img {
+		width: 22px;
+		height: 22px;
+		border-radius: 50%;
+		box-shadow: 0 0 0 1px rgb(34 48 58 / 0.12);
+	}
+	.nav {
+		display: flex;
+		gap: 2px;
+		padding: 5px;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 0.5);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+	}
+	.nav a {
+		padding: 7px 14px;
+		border-radius: 999px;
+		font-size: 14px;
+		font-weight: 500;
+		text-decoration: none;
+		transition: background 0.3s var(--ease);
+	}
+	.nav a:hover,
+	.nav a[aria-current] {
+		background: rgb(255 255 255 / 0.85);
+	}
+	.right {
+		display: flex;
+		gap: 8px;
+		justify-self: end;
+	}
+	.right svg {
+		width: 15px;
+		height: 15px;
+		fill: currentColor;
+	}
+	.btn.icon {
+		width: 40px;
+		padding: 0;
+		justify-content: center;
+	}
 
-  nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: min(100%, var(--content-max));
-    min-height: 4.75rem;
-    margin: 0 auto;
-    pointer-events: auto;
-  }
-
-  nav a {
-    color: var(--paper);
-    text-decoration: none;
-  }
-
-  .site-header__brand {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-  }
-
-  .site-header__links {
-    display: flex;
-    gap: clamp(1rem, 3vw, 2.5rem);
-  }
-
-  .site-header__links a {
-    position: relative;
-    padding: 0.55rem 0;
-    font-family: var(--font-accent);
-    font-size: 0.68rem;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-  }
-
-  .site-header__links a::after {
-    position: absolute;
-    inset: auto 0 0;
-    height: 1px;
-    background: var(--bunderstack-violet);
-    content: "";
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 160ms ease;
-  }
-
-  .site-header__links a:hover::after,
-  .site-header__links a:focus-visible::after,
-  .site-header__links a.is-active::after {
-    transform: scaleX(1);
-  }
-
-  .site-header__x {
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .site-header__x svg {
-    width: 0.95rem;
-    height: 0.95rem;
-    fill: currentColor;
-    transition: fill 160ms ease;
-  }
-
-  .site-header__x:hover svg,
-  .site-header__x:focus-visible svg {
-    fill: var(--bunderstack-violet);
-  }
-
-  @media (max-width: 480px) {
-    nav {
-      min-height: 4rem;
-    }
-
-    .site-header__links {
-      gap: 0.85rem;
-    }
-  }
+	@media (max-width: 560px) {
+		.wrap {
+			gap: 8px;
+			height: 64px;
+		}
+		.nav a {
+			padding: 6px 10px;
+			font-size: 13px;
+		}
+		.right .label {
+			display: none;
+		}
+		.right .btn {
+			width: 36px;
+			height: 36px;
+			padding: 0;
+			justify-content: center;
+		}
+	}
+	@media (max-width: 370px) {
+		.right .icon {
+			display: none;
+		}
+	}
 </style>
