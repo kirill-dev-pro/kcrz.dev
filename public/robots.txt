@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://kcrz.dev/sitemap.xml
-Sitemap: https://kcrz.dev/sitemap-index.xml
