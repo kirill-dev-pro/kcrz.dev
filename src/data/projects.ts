@@ -1,24 +1,17 @@
-// What the home page shows: the Mac apps on a Launchpad, the sites as Safari's favourites.
+// What the home page shows on the Launchpad: the Mac apps first, then the sites and services.
 // `summary` is the one line a visitor reads when pointing at an icon.
 
 export type App = {
   id: string;
   name: string;
   summary: string;
-  /** Where the app is shown or downloaded; an app with nowhere public to go has none. */
+  /** Where it is, is shown or is downloaded; an app with nowhere public to go has none. */
   href?: string;
-  /** On the macOS icon template: a 1024 canvas with an 824 body, transparent around it. */
+  /** On the macOS icon template (a 1024 canvas with an 824 body), unless `web`. */
   icon: string;
-};
-
-export type Site = {
-  id: string;
-  name: string;
-  summary: string;
-  href: string;
-  /** The site's own touch icon. */
-  icon: string;
-  /** A transparent icon sits on a white tile with a margin, as Safari draws it. */
+  /** A site: its touch icon is a full square, cut to the macOS shape here. */
+  web?: boolean;
+  /** A transparent touch icon sits on a white tile with a margin. */
   inset?: boolean;
 };
 
@@ -73,14 +66,14 @@ export const apps: App[] = [
     summary: 'A voice agent in the menu bar: talk to your Mac like on a phone call; hearing and speaking stay on the Mac.',
     icon: '/icons/apps/allo-yoba.svg',
   },
-];
 
-export const sites: Site[] = [
+  // ---------- sites and services ----------
   {
     id: 'bunderstack',
     name: 'Bunderstack',
     summary: 'A type-safe backend foundation: one oRPC graph, the recurring decisions already made.',
     href: 'https://bunderstack.kcrz.dev',
+    web: true,
     icon: '/icons/sites/bunderstack.webp',
     inset: true,
   },
@@ -89,6 +82,7 @@ export const sites: Site[] = [
     name: 'Bunderhost',
     summary: 'Ships Bunderstack projects in one click, with logs, data, files and users in one dashboard.',
     href: 'https://bunderhost.kcrz.dev',
+    web: true,
     icon: '/icons/sites/bunderhost.webp',
     inset: true,
   },
@@ -97,6 +91,7 @@ export const sites: Site[] = [
     name: 'Gamerstack',
     summary: 'Multiplayer browser games on Bun: it runs the server and keeps the scores, you write the rules.',
     href: 'https://gamerstack.kcrz.dev',
+    web: true,
     icon: '/icons/sites/gamerstack.svg',
   },
   {
@@ -104,6 +99,7 @@ export const sites: Site[] = [
     name: 'sqlive',
     summary: 'Live queries for SQLite: any SELECT becomes a subscription, whoever writes.',
     href: 'https://sqlive.kcrz.dev',
+    web: true,
     icon: '/icons/sites/sqlive.webp',
   },
   {
@@ -111,6 +107,7 @@ export const sites: Site[] = [
     name: 'Klaud',
     summary: 'Identity for OAuth, OIDC and SAML apps: groups connect people to applications.',
     href: 'https://klaud.me',
+    web: true,
     icon: '/icons/sites/klaud.webp',
     inset: true,
   },
@@ -119,21 +116,16 @@ export const sites: Site[] = [
     name: 'AI Realty',
     summary: 'Launches property ads in two minutes and optimises them across four networks.',
     href: 'https://airealty.global',
+    web: true,
     icon: '/icons/sites/airealty.webp',
     inset: true,
-  },
-  {
-    id: 'iqdoc',
-    name: 'IQDOC',
-    summary: 'Answers clinical questions from guidelines and regulations, with the sources attached.',
-    href: 'https://iqdoc.ai',
-    icon: '/icons/sites/iqdoc.webp',
   },
   {
     id: 'hrbreakers',
     name: 'HR Breakers',
     summary: 'Turns a vacancy and your resume into a focused PDF ready to send.',
     href: 'https://hrbreakers.com',
+    web: true,
     icon: '/icons/sites/hrbreakers.webp',
   },
   {
@@ -141,21 +133,16 @@ export const sites: Site[] = [
     name: 'Telegram VPN',
     summary: 'Traffic-based VPN access sold and managed inside Telegram.',
     href: 'https://telegram-vpn.xyz',
+    web: true,
     icon: '/icons/sites/telegram-vpn.webp',
   },
   {
-    id: 'boring-vpn',
-    name: 'Boring VPN',
-    summary: 'Switch it on and forget it: a VPN for phones and computers, 300 ₽ a month.',
-    href: 'https://boring-vpn.com',
-    icon: '/icons/sites/boring-vpn.webp',
-  },
-  {
-    // No icon of its own: Safari shows such a site as its first letter.
+    // No icon of its own: it is drawn as its first letter, as Safari does.
     id: 'seo',
     name: 'seo.kcrz.dev',
     summary: 'SEO on autopilot for Yandex and Google: it reads the site, sizes demand and says what to write next.',
     href: 'https://seo.kcrz.dev',
+    web: true,
     icon: '/icons/sites/seo.svg',
   },
   {
@@ -163,6 +150,7 @@ export const sites: Site[] = [
     name: 'GemRadar',
     summary: 'AI digs through street finds and listings in Amsterdam. You get the gems.',
     href: 'https://gem-radar.kcrz.dev',
+    web: true,
     icon: '/icons/sites/gem-radar.webp',
   },
   {
@@ -170,6 +158,7 @@ export const sites: Site[] = [
     name: 'Walk around',
     summary: 'A city audio guide: put on headphones and walk, and places tell their stories as you reach them.',
     href: 'https://walk-around.kcrz.dev',
+    web: true,
     icon: '/icons/sites/walk-around.webp',
   },
   {
@@ -177,6 +166,7 @@ export const sites: Site[] = [
     name: 'Kerndeutsch',
     summary: 'The 20% of German grammar that does 80% of the work: start speaking this week.',
     href: 'https://kerndeutsch-58bl.apps.kcrz.dev',
+    web: true,
     icon: '/icons/sites/kerndeutsch.svg',
   },
   {
@@ -184,14 +174,7 @@ export const sites: Site[] = [
     name: 'OpenSteam',
     summary: 'Games that run right in the browser, in one click, with screenshots and players’ reviews.',
     href: 'https://opensteam.kcrz.dev',
+    web: true,
     icon: '/icons/sites/opensteam.svg',
   },
 ];
-
-export const hostOf = (href: string) => {
-  try {
-    return new URL(href, 'https://kcrz.dev').host;
-  } catch {
-    return href;
-  }
-};

@@ -12,9 +12,8 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 		</a>
 		<nav class="nav" aria-label="Primary navigation">
 			<a href="/#apps">Apps</a>
-			<a href="/#sites">Sites</a>
 			<a href="/blog/" aria-current={onBlog ? 'page' : undefined}>Blog</a>
-			<a class="wide" href="/#contact">Contact</a>
+			<a href="/#contact">Contact</a>
 		</nav>
 		<div class="right">
 			<button class="btn small light icon theme" type="button" data-theme-switch aria-label="Dark theme" aria-pressed="false">
@@ -156,12 +155,6 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 		justify-content: center;
 	}
 
-	/* no room for it on a phone; there the footer has it, right under the form */
-	@media (max-width: 640px) {
-		.nav .wide {
-			display: none;
-		}
-	}
 	@media (max-width: 560px) {
 		.wrap {
 			gap: 8px;
@@ -188,6 +181,9 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 		}
 	}
 	@media (max-width: 370px) {
+		.nav a {
+			padding-inline: 7px;
+		}
 		.right .github {
 			display: none;
 		}

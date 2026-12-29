@@ -1,15 +1,12 @@
 ---
-// The Mac apps, as Launchpad shows them on a MacBook: the blurred wallpaper, the search field,
-// the icons with their names, and the page dots. Pointing at an icon shows a help tag with
+// Everything kcrz has made, Mac apps and sites alike, as Launchpad shows a folder on a MacBook: the
+// blurred wallpaper, the search field, the folder's name, the icons with theirs. Pointing at an icon shows a help tag with
 // what the app does.
 import { apps } from '../../data/projects';
 ---
 
 <section class="apps" id="apps" aria-labelledby="apps-title">
 	<div class="wrap">
-		<!-- Not shown: it would lie on the trees of the hero, and the MacBook says it already. -->
-		<h2 class="sr-only" id="apps-title">Apps for the Mac</h2>
-
 		<div class="macbook">
 			<div class="lid">
 				<div class="screen">
@@ -19,6 +16,7 @@ import { apps } from '../../data/projects';
 						<svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"></circle><path d="M10.4 10.4 14 14"></path></svg>
 						Search
 					</div>
+					<h2 id="apps-title">My Applications</h2>
 					<ul class="grid">
 						{
 							apps.map((app) => {
@@ -32,7 +30,9 @@ import { apps } from '../../data/projects';
 											tabindex={app.href ? undefined : 0}
 											aria-describedby={`app-${app.id}`}
 										>
-											<img class="icon" src={app.icon} alt="" width="128" height="128" loading="lazy" />
+											<span class:list={['icon', { web: app.web, inset: app.inset }]}>
+												<img src={app.icon} alt="" width="128" height="128" loading="lazy" />
+											</span>
 											<span class="name">{app.name}</span>
 											<span class="tip" id={`app-${app.id}`} role="tooltip">{app.summary}</span>
 										</Item>
@@ -41,7 +41,6 @@ import { apps } from '../../data/projects';
 							})
 						}
 					</ul>
-					<div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
 				</div>
 			</div>
 			<div class="base" aria-hidden="true"><span></span></div>
@@ -82,7 +81,7 @@ import { apps } from '../../data/projects';
 	.screen {
 		position: relative;
 		display: grid;
-		grid-template-rows: auto 1fr auto;
+		grid-template-rows: auto auto 1fr;
 		aspect-ratio: 16 / 10;
 		overflow: hidden;
 		border-radius: clamp(8px, 1.3vw, 16px) clamp(8px, 1.3vw, 16px) 2px 2px;
@@ -147,7 +146,7 @@ import { apps } from '../../data/projects';
 		display: flex;
 		align-items: center;
 		gap: 0.6cqw;
-		margin-top: 6.5cqw;
+		margin-top: 5cqw;
 		padding: 0.55cqw 1.6cqw 0.55cqw 1cqw;
 		min-width: 22cqw;
 		border-radius: 0.9cqw;
@@ -166,13 +165,25 @@ import { apps } from '../../data/projects';
 		stroke-width: 1.8;
 		stroke-linecap: round;
 	}
+	h2 {
+		position: relative;
+		margin: 2.6cqw 0 0;
+		color: #fff;
+		font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+		font-variation-settings: normal;
+		font-size: 2.9cqw;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		text-align: center;
+		text-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+	}
 	.grid {
 		position: relative;
 		display: grid;
-		grid-template-columns: repeat(4, 15cqw);
+		grid-template-columns: repeat(7, 11.4cqw);
 		justify-content: center;
 		align-content: center;
-		gap: 3cqw 4cqw;
+		gap: 2.3cqw 1cqw;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -181,16 +192,34 @@ import { apps } from '../../data/projects';
 		position: relative;
 		display: grid;
 		justify-items: center;
-		gap: 0.9cqw;
+		gap: 0.5cqw;
 		color: #fff;
 		text-decoration: none;
 		outline: none;
 	}
 	.icon {
-		width: 10.5cqw;
-		height: 10.5cqw;
+		display: grid;
+		place-items: center;
+		width: 8.4cqw;
+		height: 8.4cqw;
 		filter: drop-shadow(0 0.5cqw 0.8cqw rgb(0 0 0 / 0.22));
 		transition: transform 0.5s var(--ease);
+	}
+	.icon img {
+		width: 100%;
+		height: 100%;
+	}
+	/* a site's square icon, in the shape and the size of the apps' beside it */
+	.icon.web img {
+		width: 80.5%;
+		height: 80.5%;
+		border-radius: 22.5%;
+		object-fit: cover;
+	}
+	.icon.inset img {
+		padding: 9%;
+		background: #fff;
+		object-fit: contain;
 	}
 	.app:hover .icon,
 	.app:focus-visible .icon {
@@ -221,7 +250,7 @@ import { apps } from '../../data/projects';
 		top: calc(100% + 0.8cqw);
 		left: 50%;
 		width: max-content;
-		max-width: min(260px, 30cqw);
+		max-width: min(230px, 23cqw);
 		padding: 5px 9px;
 		border-radius: 6px;
 		background: var(--tip);
@@ -249,21 +278,10 @@ import { apps } from '../../data/projects';
 		transform: translate(-50%, 0);
 		transition-delay: 0.35s;
 	}
-	.dots {
-		position: relative;
-		justify-self: center;
-		display: flex;
-		gap: 0.9cqw;
-		margin-bottom: 3.2cqw;
-	}
-	.dots i {
-		width: max(5px, 0.7cqw);
-		height: max(5px, 0.7cqw);
-		border-radius: 50%;
-		background: rgb(255 255 255 / 0.4);
-	}
-	.dots i.on {
-		background: rgb(255 255 255 / 0.95);
+	/* the last row has no room under it */
+	li:nth-child(n + 15) .tip {
+		top: auto;
+		bottom: calc(100% + 0.4cqw);
 	}
 
 	@media (hover: none), (max-width: 640px) {
@@ -271,23 +289,38 @@ import { apps } from '../../data/projects';
 			display: none;
 		}
 	}
+	/* the names stop shrinking at 10px, so they need more of the screen */
+	@media (max-width: 900px) {
+		.grid {
+			grid-template-columns: repeat(7, 12.8cqw);
+			column-gap: 0.4cqw;
+		}
+	}
 	@media (max-width: 640px) {
 		.base {
 			margin-inline: -3.5%;
 		}
 		.screen {
-			aspect-ratio: 1 / 1.06;
+			aspect-ratio: auto;
 		}
 		.grid {
-			grid-template-columns: repeat(3, 28cqw);
-			gap: 5cqw 2cqw;
+			grid-template-columns: repeat(4, 21.5cqw);
+			align-items: start;
+			gap: 4cqw 1.5cqw;
+			margin-block: 5cqw 7cqw;
 		}
 		.icon {
-			width: 17cqw;
-			height: 17cqw;
+			width: 18cqw;
+			height: 18cqw;
+		}
+		h2 {
+			margin-top: 5cqw;
+			font-size: 6cqw;
 		}
 		.name {
-			font-size: 11px;
+			font-size: clamp(9.5px, 3.1cqw, 11.5px);
+			line-height: 1.2;
+			white-space: normal;
 		}
 		.search {
 			margin-top: 9cqw;
@@ -298,12 +331,8 @@ import { apps } from '../../data/projects';
 			font-size: 12px;
 		}
 		.notch {
-			height: 5.5%;
+			height: 5cqw;
 			width: 20%;
-		}
-		.dots {
-			gap: 2cqw;
-			margin-bottom: 5cqw;
 		}
 	}
 </style>
