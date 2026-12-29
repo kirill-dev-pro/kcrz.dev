@@ -4,10 +4,13 @@
 ---
 
 <section class="hero" id="about" aria-labelledby="hero-title">
-	<picture>
-		<source srcset="/img/hero-night.webp" media="(prefers-color-scheme: dark)" data-night />
-		<img class="art" src="/img/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" />
-	</picture>
+	<div class="scene" data-scene>
+		<picture>
+			<source srcset="/img/hero-night.webp" media="(prefers-color-scheme: dark)" data-night />
+			<img src="/img/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" />
+		</picture>
+		<canvas aria-hidden="true"></canvas>
+	</div>
 	<!-- The theme was chosen with the switch, not by the system: pick the picture before it loads. -->
 	<script is:inline>window.kcrzTheme.art();</script>
 	<div class="wrap">
@@ -43,7 +46,17 @@
 			</svg>
 		</figure>
 	</div>
+	<!-- The sun or the moon, to drag. It only plays with the light; the theme has its own switch. -->
+	<div class="sky" aria-hidden="true"><span class="orb" data-orb></span></div>
 </section>
+
+<script>
+	import { startSky } from '../../scripts/sky';
+
+	const scene = document.querySelector<HTMLElement>('[data-scene]');
+	const orb = document.querySelector<HTMLElement>('[data-orb]');
+	if (scene && orb) startSky(scene, orb);
+</script>
 
 <style>
 	/* a summer morning over the fields and the lake (a moonlit night in the dark theme), fading
@@ -51,22 +64,68 @@
 	.hero {
 		position: relative;
 		isolation: isolate;
-		overflow: clip;
-		min-height: min(100svh, 1000px);
 		padding-top: calc(72px + clamp(40px, 9vh, 112px));
-		padding-bottom: clamp(160px, 26vh, 300px);
+		padding-bottom: clamp(56px, 11vh, 120px);
 	}
-	.art {
+	/* The picture fills the first screen and runs on under the MacBook, which stands on the lake. */
+	.scene,
+	.sky {
 		position: absolute;
-		inset: 0;
+		inset: 0 0 auto;
+		height: max(100% + 240px, min(100svh, 1000px));
+	}
+	.scene {
 		z-index: -1;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: 50% 100%;
 		-webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
 		mask-image: linear-gradient(to bottom, #000 78%, transparent);
 		animation: settle 2.4s var(--ease) both;
+	}
+	.scene img,
+	.scene canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.scene img {
+		object-fit: cover;
+		object-position: 50% 100%;
+	}
+	.scene canvas {
+		opacity: 0;
+		transition: opacity 0.7s ease;
+	}
+	.hero[data-lit] canvas {
+		opacity: 1;
+	}
+
+	/* The disc is half as wide as what can be grabbed. The canvas draws its own, behind the hills
+	   and the clouds; this one is for the moments before it, and for browsers without WebGL. */
+	.sky {
+		overflow: clip;
+		pointer-events: none;
+	}
+	.orb {
+		position: absolute;
+		top: clamp(100px, 13.8vh, 140px);
+		left: 54.5%;
+		width: 104px;
+		height: 104px;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, #fffbe6 0 49%, rgb(255 251 230 / 0.5) 51%, transparent);
+		transform: translate(-50%, -50%);
+	}
+	:global([data-theme='dark']) .orb {
+		background: radial-gradient(closest-side, #fcf5dc 0 49%, rgb(150 180 220 / 0.35) 51%, transparent);
+	}
+	.hero[data-lit] .orb {
+		background: none;
+		pointer-events: auto;
+		touch-action: none;
+		cursor: grab;
+	}
+	.hero[data-lit] .orb:active {
+		cursor: grabbing;
 	}
 	.wrap {
 		display: grid;
@@ -163,17 +222,20 @@
 			justify-self: center;
 		}
 	}
-	/* on a phone the moon stands beside the headline, not behind it */
+	/* on a phone the disc stands beside the headline, not behind it */
 	@media (max-width: 560px) {
-		:global([data-theme='dark']) .art {
-			object-position: 41% 100%;
+		.orb {
+			top: 152px;
+			left: min(84%, 340px);
+			width: 84px;
+			height: 84px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.line > span,
 		.gauge,
 		.needle,
-		.art {
+		.scene {
 			animation: none;
 		}
 	}

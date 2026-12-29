@@ -69,6 +69,32 @@
 	color-scheme: only dark;
 }
 
+/* Registered as colours, the tokens themselves can fade: a change of theme runs through the page
+   as one dusk or dawn, while the sun and the moon change places in the hero. */
+@property --paper { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --sheet { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --wash { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --ink-soft { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --mute { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --green { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --green-deep { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --glass-faint { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --glass { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --glass-solid { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --bar { syntax: '<color>'; inherits: true; initial-value: transparent; }
+:root {
+	transition-property: --paper, --sheet, --wash, --ink, --ink-soft, --mute, --green, --green-deep, --line, --glass-faint, --glass, --glass-solid, --bar;
+	transition-duration: 0.5s;
+	transition-timing-function: ease-in-out;
+}
+/* Where the sun sets first, the words wait for it: ink on the day, then cream on the night. */
+:root:has(.hero[data-swap]) {
+	transition-duration: 0.45s;
+	transition-delay: 0.85s;
+}
+
 *,
 *::before,
 *::after {
