@@ -137,7 +137,6 @@ export const apps: App[] = [
     icon: '/icons/sites/telegram-vpn.webp',
   },
   {
-    // No icon of its own: it is drawn as its first letter, as Safari does.
     id: 'seo',
     name: 'seo.kcrz.dev',
     summary: 'SEO on autopilot for Yandex and Google: it reads the site, sizes demand and says what to write next.',
