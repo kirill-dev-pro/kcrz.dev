@@ -199,6 +199,47 @@ hr {
 	border: 0;
 }
 
+/* The colours of a macOS window, light and dark: Safari's start page, the message in Mail. */
+.mac-window {
+	--window: #fbfbfa;
+	--bar-top: #f3f2f0;
+	--bar-bottom: #ecebe8;
+	--edge: rgb(0 0 0 / 0.22);
+	--hair: rgb(0 0 0 / 0.16);
+	--text: #1d1d1f;
+	--text-2: #3a3a3c;
+	--text-3: #6e6e73;
+	--text-4: #8a8a8e;
+	--off: #c0c0c4;
+	--fill: rgb(0 0 0 / 0.035);
+	--fill-2: rgb(0 0 0 / 0.065);
+	--field: rgb(0 0 0 / 0.055);
+	--float: rgb(250 250 250 / 0.98);
+	--rule: rgb(0 0 0 / 0.1);
+	--action: #0067d6;
+	--action-hover: #0059ba;
+	--bad: #b3261e;
+}
+:root[data-theme='dark'] .mac-window {
+	--window: #1e1f21;
+	--bar-top: #37383b;
+	--bar-bottom: #303134;
+	--edge: rgb(255 255 255 / 0.2);
+	--hair: rgb(0 0 0 / 0.5);
+	--text: #f5f5f7;
+	--text-2: #d6d6da;
+	--text-3: #a1a1a8;
+	--text-4: #9a9aa0;
+	--off: #636468;
+	--fill: rgb(255 255 255 / 0.055);
+	--fill-2: rgb(255 255 255 / 0.1);
+	--field: rgb(0 0 0 / 0.24);
+	--float: rgb(50 50 52 / 0.98);
+	--rule: rgb(255 255 255 / 0.12);
+	--action-hover: #1a7ce8;
+	--bad: #ff9a90;
+}
+
 /* Pill buttons, as on the apps' pages. */
 .btn {
 	display: inline-flex;

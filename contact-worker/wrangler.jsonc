@@ -1,0 +1,13 @@
+{
+	// Deploy: npx wrangler deploy (from this folder). Secrets, set once with `npx wrangler secret put`:
+	// RESEND_API_KEY, CONTACT_TO.
+	"name": "kcrz-contact",
+	"main": "index.js",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": false,
+	"routes": [{ "pattern": "contact.kcrz.dev", "custom_domain": true }],
+	"observability": { "enabled": true },
+	"ratelimits": [
+		{ "name": "LIMIT", "namespace_id": "7301", "simple": { "limit": 3, "period": 60 } }
+	]
+}
