@@ -93,6 +93,13 @@ export const sites: Site[] = [
     inset: true,
   },
   {
+    id: 'gamerstack',
+    name: 'Gamerstack',
+    summary: 'Multiplayer browser games on Bun: it runs the server and keeps the scores, you write the rules.',
+    href: 'https://gamerstack.kcrz.dev',
+    icon: '/icons/sites/gamerstack.svg',
+  },
+  {
     id: 'sqlive',
     name: 'sqlive',
     summary: 'Live queries for SQLite: any SELECT becomes a subscription, whoever writes.',
