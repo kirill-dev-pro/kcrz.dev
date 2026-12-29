@@ -16,7 +16,17 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 			<a href="/blog/" aria-current={onBlog ? 'page' : undefined}>Blog</a>
 		</nav>
 		<div class="right">
-			<a class="btn small light" href="https://github.com/kirill-dev-pro" rel="me noopener noreferrer">
+			<button class="btn small light icon theme" type="button" data-theme-switch aria-label="Dark theme" aria-pressed="false">
+				<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"
+					><path d="M20.6 14.6A8.9 8.9 0 0 1 9.4 3.4a.8.8 0 0 0-1-1A10.4 10.4 0 1 0 21.6 15.6a.8.8 0 0 0-1-1Z"></path></svg
+				>
+				<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"
+					><circle cx="12" cy="12" r="4.8"></circle><path
+						d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M19.2 4.8l-1.7 1.7M6.5 17.5l-1.7 1.7"
+					></path></svg
+				>
+			</button>
+			<a class="btn small light github" href="https://github.com/kirill-dev-pro" rel="me noopener noreferrer">
 				<svg viewBox="0 0 24 24" aria-hidden="true"
 					><path
 						d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.3-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1a9.6 9.6 0 0 1 5.1 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8Z"
@@ -24,7 +34,7 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 				><span class="label">GitHub</span>
 			</a>
 			<a
-				class="btn small light icon"
+				class="btn small light icon x"
 				href="https://x.com/kcrz_dev"
 				rel="me noopener noreferrer"
 				aria-label="kcrz on X"
@@ -46,6 +56,16 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 		update();
 		window.addEventListener('scroll', update, { passive: true });
 	}
+
+	// The head's theme script keeps the state; the button only turns it over and says which it is.
+	const theme = window.kcrzTheme;
+	const themeSwitch = document.querySelector<HTMLButtonElement>('[data-theme-switch]');
+	if (theme && themeSwitch) {
+		const show = () => themeSwitch.setAttribute('aria-pressed', String(theme.dark()));
+		show();
+		window.addEventListener('kcrz:theme', show);
+		themeSwitch.addEventListener('click', () => theme.toggle());
+	}
 </script>
 
 <style>
@@ -56,7 +76,7 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 		transition: background 0.4s var(--ease);
 	}
 	.top[data-scrolled] {
-		background: rgb(246 240 226 / 0.78);
+		background: var(--bar);
 		backdrop-filter: blur(16px) saturate(1.3);
 		-webkit-backdrop-filter: blur(16px) saturate(1.3);
 	}
@@ -82,14 +102,14 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 		width: 22px;
 		height: 22px;
 		border-radius: 50%;
-		box-shadow: 0 0 0 1px rgb(34 48 58 / 0.12);
+		box-shadow: 0 0 0 1px rgb(var(--shade) / 0.12);
 	}
 	.nav {
 		display: flex;
 		gap: 2px;
 		padding: 5px;
 		border-radius: 999px;
-		background: rgb(255 255 255 / 0.5);
+		background: var(--glass-faint);
 		backdrop-filter: blur(12px);
 		-webkit-backdrop-filter: blur(12px);
 	}
@@ -103,7 +123,7 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 	}
 	.nav a:hover,
 	.nav a[aria-current] {
-		background: rgb(255 255 255 / 0.85);
+		background: var(--glass-solid);
 	}
 	.right {
 		display: flex;
@@ -115,6 +135,20 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 		height: 15px;
 		fill: currentColor;
 	}
+	/* the switch shows where it leads: a moon by day, a sun by night */
+	.theme {
+		border: 0;
+		font-family: inherit;
+		cursor: pointer;
+	}
+	.theme .sun {
+		display: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+	:global([data-theme='dark']) .theme .sun { display: block; }
+	:global([data-theme='dark']) .theme .moon { display: none; }
 	.btn.icon {
 		width: 40px;
 		padding: 0;
@@ -140,8 +174,14 @@ const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 			justify-content: center;
 		}
 	}
+	/* both links are in the footer too; the switch is only here */
+	@media (max-width: 430px) {
+		.right .x {
+			display: none;
+		}
+	}
 	@media (max-width: 370px) {
-		.right .icon {
+		.right .github {
 			display: none;
 		}
 	}

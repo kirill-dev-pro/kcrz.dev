@@ -69,8 +69,56 @@ const imageURL = image
 	<link rel="alternate" hreflang={hreflang} href={href} />
 ))}
 
-<meta name="color-scheme" content="only light" />
+<meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#f6f0e2" />
+<!-- The site has its own dark theme; Dark Reader leaves a page with this tag alone. -->
+<meta name="darkreader-lock" />
+<!-- Before the first paint: the theme follows the system until the header's switch is used.
+     Switching back to what the system has forgets the choice, and the site follows it again. -->
+<script is:inline>
+	(() => {
+		const KEY = 'kcrz_theme';
+		const root = document.documentElement;
+		const system = matchMedia('(prefers-color-scheme: dark)');
+		const stored = () => {
+			try {
+				return localStorage.getItem(KEY);
+			} catch {
+				return null;
+			}
+		};
+		const dark = () => root.dataset.theme === 'dark';
+		const art = () => {
+			for (const source of document.querySelectorAll('source[data-night]')) {
+				const media =
+					dark() === system.matches ? '(prefers-color-scheme: dark)' : dark() ? 'all' : 'not all';
+				if (source.media !== media) source.media = media;
+			}
+		};
+		const set = (theme) => {
+			root.dataset.theme = theme;
+			document.querySelector('meta[name="theme-color"]').content = dark() ? '#131b22' : '#f6f0e2';
+			art();
+			dispatchEvent(new Event('kcrz:theme'));
+		};
+		const apply = () => {
+			const choice = stored();
+			set(choice === 'dark' || choice === 'light' ? choice : system.matches ? 'dark' : 'light');
+		};
+		const toggle = () => {
+			const next = dark() ? 'light' : 'dark';
+			try {
+				if ((next === 'dark') === system.matches) localStorage.removeItem(KEY);
+				else localStorage.setItem(KEY, next);
+			} catch {}
+			set(next);
+		};
+		window.kcrzTheme = { dark, art, toggle };
+		apply();
+		system.addEventListener('change', apply);
+		addEventListener('storage', (event) => event.key === KEY && apply());
+	})();
+</script>
 <link rel="preload" href="/fonts/Allo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <Font cssVariable="--font-ubuntu-mono" />
 

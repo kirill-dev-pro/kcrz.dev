@@ -41,6 +41,10 @@ const year = new Date().getFullYear();
 		-webkit-mask-image: linear-gradient(to bottom, transparent, #000 26%);
 		mask-image: linear-gradient(to bottom, transparent, #000 26%);
 	}
+	/* later the same evening */
+	:global([data-theme='dark']) .art {
+		filter: brightness(0.62) saturate(0.85);
+	}
 	/* a little shade under the words, so they read on the sunset */
 	.foot::after {
 		content: '';

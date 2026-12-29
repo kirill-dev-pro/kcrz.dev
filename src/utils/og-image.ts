@@ -225,7 +225,7 @@ export async function generateSiteOgImage(): Promise<Buffer> {
 						lineHeight: 0.95,
 					},
 					[
-						h('div', { display: 'flex' }, 'kcrz, building'),
+						h('div', { display: 'flex' }, 'Building'),
 						h('div', { display: 'flex' }, 'agentic tools for'),
 						h('div', { display: 'flex', fontFamily: 'Allo Round', color: GREEN }, 'peaceful work.'),
 					],

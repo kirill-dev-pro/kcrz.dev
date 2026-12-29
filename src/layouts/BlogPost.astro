@@ -187,7 +187,7 @@ const dateLocales: Record<string, string> = {
 			if (zoomableImages.length > 0) {
 				mediumZoom(zoomableImages, {
 					margin: 32,
-					background: 'rgba(246, 240, 226, 0.96)',
+					background: 'color-mix(in srgb, var(--paper) 96%, transparent)',
 					scrollOffset: 40,
 				});
 			}
@@ -202,7 +202,7 @@ const dateLocales: Record<string, string> = {
 			:global(.medium-zoom-image--opened) {
 				z-index: 101 !important;
 				border-radius: 8px !important;
-				box-shadow: 0 20px 50px rgba(34, 48, 58, 0.3) !important;
+				box-shadow: 0 20px 50px rgb(var(--shade) / 0.3) !important;
 			}
 
 			.prose :global(img:not(.article-link-card__icon):not(.tg-avatar)) {
@@ -249,8 +249,8 @@ const dateLocales: Record<string, string> = {
 				border-radius: 20px;
 				background: var(--sheet);
 				box-shadow:
-					0 1px 2px rgb(34 48 58 / 0.08),
-					0 22px 50px -26px rgb(34 48 58 / 0.35);
+					0 1px 2px rgb(var(--shade) / 0.08),
+					0 22px 50px -26px rgb(var(--shade) / 0.35);
 			}
 
 			.blog-post__hero-media img {
@@ -304,7 +304,7 @@ const dateLocales: Record<string, string> = {
 				padding: 1rem 1.4rem;
 				border-left: 3px solid var(--green);
 				border-radius: 0 14px 14px 0;
-				background-color: rgb(255 255 255 / 0.45);
+				background-color: var(--glass-faint);
 				color: var(--ink);
 			}
 

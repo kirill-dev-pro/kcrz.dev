@@ -23,11 +23,11 @@ const {
 	cornerLogo,
 } = Astro.props;
 
-const iconSrc = typeof icon === 'object' && icon !== null && 'src' in icon ? icon.src : icon;
-const cornerLogoSrc =
-	typeof cornerLogo === 'object' && cornerLogo !== null && 'src' in cornerLogo
-		? cornerLogo.src
-		: cornerLogo;
+// An imported picture carries its address in `src`; an imported SVG does too, but it is a component,
+// that is, a function.
+const srcOf = (image?: ImageMetadata | string) => (typeof image === 'string' ? image : image?.src);
+const iconSrc = srcOf(icon);
+const cornerLogoSrc = srcOf(cornerLogo);
 ---
 
 <aside class="article-link-card" style={`--card-accent: ${accent}`}>
@@ -105,8 +105,8 @@ const cornerLogoSrc =
 		border-radius: 20px;
 		background: var(--sheet);
 		box-shadow:
-			0 1px 2px rgb(34 48 58 / 0.07),
-			0 18px 40px -26px rgb(34 48 58 / 0.32);
+			0 1px 2px rgb(var(--shade) / 0.07),
+			0 18px 40px -26px rgb(var(--shade) / 0.32);
 		isolation: isolate;
 		transition:
 			transform 0.5s var(--ease),
@@ -115,8 +115,8 @@ const cornerLogoSrc =
 	.article-link-card:hover {
 		transform: translateY(-2px);
 		box-shadow:
-			0 1px 2px rgb(34 48 58 / 0.07),
-			0 24px 48px -24px rgb(34 48 58 / 0.38);
+			0 1px 2px rgb(var(--shade) / 0.07),
+			0 24px 48px -24px rgb(var(--shade) / 0.38);
 	}
 	.article-link-card__link {
 		position: relative;
@@ -230,7 +230,7 @@ const cornerLogoSrc =
 		aspect-ratio: 1;
 		object-fit: contain;
 		border-radius: 12px;
-		box-shadow: 0 4px 14px rgb(34 48 58 / 0.18);
+		box-shadow: 0 4px 14px rgb(var(--shade) / 0.18);
 		transition: transform 180ms ease;
 	}
 
@@ -318,6 +318,13 @@ const cornerLogoSrc =
 		color: var(--ink-soft) !important;
 		font-size: 0.95rem !important;
 		line-height: 1.55 !important;
+	}
+
+	/* the description keeps clear of the corner logo */
+	@media (min-width: 561px) {
+		.article-link-card__link:has(.article-link-card__watermark) .article-link-card__desc {
+			padding-right: clamp(110px, 17vw, 165px);
+		}
 	}
 
 	@media (max-width: 560px) {
