@@ -153,6 +153,14 @@ export const apps: App[] = [
     icon: '/icons/sites/gem-radar.webp',
   },
   {
+    id: 'velvet-book',
+    name: 'Velvet Book',
+    summary: 'A family tree with its documents, photos and voices: start with yourself, no sign-up. In Russian.',
+    href: 'https://velvet-book.kcrz.dev',
+    web: true,
+    icon: '/icons/sites/velvet-book.svg',
+  },
+  {
     id: 'walk-around',
     name: 'Walk around',
     summary: 'A city audio guide: put on headphones and walk, and places tell their stories as you reach them.',

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The book itself: a green velvet cover with a spine, and stamped on it
+       in gold the site's arch with a family tree inside. A full square: every
+       place that shows it cuts its own corners. favicon.svg is the same drawn
+       for a browser tab. -->
+  <defs>
+    <radialGradient id="velvet" cx=".62" cy=".3" r=".95">
+      <stop offset="0" stop-color="#1d6a54"/>
+      <stop offset=".5" stop-color="#0f4839"/>
+      <stop offset="1" stop-color="#072a21"/>
+    </radialGradient>
+    <linearGradient id="spine">
+      <stop offset="0" stop-color="#05211a"/>
+      <stop offset=".45" stop-color="#155443"/>
+      <stop offset=".85" stop-color="#0a3529"/>
+      <stop offset="1" stop-color="#04190f"/>
+    </linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="300" y1="170" x2="860" y2="860">
+      <stop offset="0" stop-color="#f6dfa0"/>
+      <stop offset=".45" stop-color="#dcb662"/>
+      <stop offset="1" stop-color="#b08233"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#velvet)" d="M0 0h1024v1024H0z"/>
+  <path fill="url(#spine)" d="M0 0h150v1024H0z"/>
+  <path fill="#fff" fill-opacity=".1" d="M150 0h7v1024h-7z"/>
+  <path fill="#dcb662" d="M0 176h150v18H0zM0 212h150v8H0zM0 830h150v18H0zM0 804h150v8H0z"/>
+  <g fill="none" stroke="#031a13" stroke-opacity=".55" stroke-linecap="round" transform="translate(0 8)">
+    <path stroke-width="38" d="M325 836V432a262 262 0 0 1 524 0v404M257 836h660"/>
+    <path stroke-width="44" d="M587 730v96"/>
+    <path fill="#031a13" fill-opacity=".55" stroke="none" d="M419 640V450a168 168 0 0 1 336 0v190a100 100 0 0 1-100 100H519a100 100 0 0 1-100-100Z"/>
+  </g>
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round">
+    <path stroke-width="38" d="M325 836V432a262 262 0 0 1 524 0v404M257 836h660"/>
+    <path stroke-width="44" d="M587 730v96"/>
+    <path fill="url(#gold)" stroke="none" d="M419 640V450a168 168 0 0 1 336 0v190a100 100 0 0 1-100 100H519a100 100 0 0 1-100-100Z"/>
+  </g>
+  <path fill="none" stroke="#0d4334" stroke-width="24" stroke-linecap="round" d="M587 728V392M587 700q0-75-92-100M587 700q0-75 92-100M587 560q0-70-78-98M587 560q0-70 78-98"/>
+</svg>
