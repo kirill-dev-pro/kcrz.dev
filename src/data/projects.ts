@@ -156,7 +156,7 @@ export const apps: App[] = [
     id: 'velvet-book',
     name: 'Velvet Book',
     summary: 'A family tree with its documents, photos and voices: start with yourself, no sign-up. In Russian.',
-    href: 'https://velvet-book.kcrz.dev',
+    href: 'https://velvetbook.ru',
     web: true,
     icon: '/icons/sites/velvet-book.svg',
   },
