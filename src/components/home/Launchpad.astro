@@ -180,10 +180,10 @@ import { apps } from '../../data/projects';
 	.grid {
 		position: relative;
 		display: grid;
-		grid-template-columns: repeat(7, 11.4cqw);
+		grid-template-columns: repeat(8, 11.3cqw);
 		justify-content: center;
 		align-content: center;
-		gap: 2.3cqw 1cqw;
+		gap: 2.3cqw 0.4cqw;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -291,9 +291,14 @@ import { apps } from '../../data/projects';
 	}
 	/* the names stop shrinking at 10px, so they need more of the screen */
 	@media (max-width: 900px) {
+		/* seven in a row keep their names apart; a fourth row makes the screen taller */
+		.screen {
+			aspect-ratio: auto;
+		}
 		.grid {
 			grid-template-columns: repeat(7, 12.8cqw);
 			column-gap: 0.4cqw;
+			margin-block: 3cqw 5cqw;
 		}
 	}
 	@media (max-width: 640px) {

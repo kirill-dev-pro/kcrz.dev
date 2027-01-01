@@ -38,6 +38,13 @@ export const apps: App[] = [
     icon: '/icons/apps/agentic-design.webp',
   },
   {
+    id: 'tray-watcher',
+    name: 'Tray Watcher',
+    summary: 'Sits in the menu bar and shows which app, process or browser tab takes unusually much of your Mac.',
+    href: 'https://tray-watcher.kcrz.dev/',
+    icon: '/icons/apps/tray-watcher.webp',
+  },
+  {
     id: 'simple-flow',
     name: 'Simple Flow',
     summary: 'Push-to-talk dictation for macOS, written by an agent in two prompts.',
